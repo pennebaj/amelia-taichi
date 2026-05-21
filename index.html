@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Tai Chi Flow</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="start-screen" class="screen active">
+      <h1>Tai Chi Flow</h1>
+      <p class="subtitle">15 moves · 60s each · 10s rest</p>
+      <button id="start-btn" class="btn-primary">Start Workout</button>
+    </div>
+
+    <div id="workout-screen" class="screen">
+      <div id="progress-bar-container">
+        <div id="progress-bar"></div>
+      </div>
+      <div id="move-counter">Move <span id="move-num">1</span> of 15</div>
+      <div id="move-name"></div>
+      <div id="animation-container">
+        <svg id="figure-svg" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div id="phase-label"></div>
+      <div id="timer-display"></div>
+      <div id="controls">
+        <button id="pause-btn" class="btn-secondary">Pause</button>
+        <button id="stop-btn" class="btn-ghost">End Workout</button>
+      </div>
+    </div>
+
+    <div id="done-screen" class="screen">
+      <div class="done-icon">🎉</div>
+      <h2>Workout Complete!</h2>
+      <p>Great session. 15 moves done.</p>
+      <button id="restart-btn" class="btn-primary">Go Again</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

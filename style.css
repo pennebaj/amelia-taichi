@@ -1,0 +1,183 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --accent: #6c8fff;
+  --accent2: #a78bfa;
+  --text: #e8eaf0;
+  --muted: #8890a4;
+  --rest-color: #fbbf24;
+  --radius: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#app {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 24px 20px;
+  text-align: center;
+}
+.screen.active { display: flex; }
+
+/* Start screen */
+#start-screen h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+.subtitle { color: var(--muted); font-size: 1rem; margin-bottom: 48px; }
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 48px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 24px rgba(108,143,255,0.35);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.btn-primary:active { transform: scale(0.97); box-shadow: 0 2px 12px rgba(108,143,255,0.2); }
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--accent);
+  border-radius: 50px;
+  padding: 12px 36px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-secondary:active { background: #252838; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  padding: 12px 24px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 50px;
+  transition: color 0.15s;
+}
+.btn-ghost:hover { color: var(--text); }
+
+/* Workout screen */
+#progress-bar-container {
+  width: 100%;
+  height: 4px;
+  background: var(--surface);
+  border-radius: 2px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+#progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  transition: width 0.5s linear;
+  width: 0%;
+}
+
+#move-counter {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 16px;
+  margin-bottom: 4px;
+}
+
+#move-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  min-height: 2.4rem;
+  line-height: 1.2;
+}
+
+#animation-container {
+  width: 200px;
+  height: 240px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+#figure-svg {
+  width: 160px;
+  height: 200px;
+}
+
+#phase-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 6px;
+  min-height: 1.2em;
+}
+#phase-label.rest { color: var(--rest-color); }
+
+#timer-display {
+  font-size: 3.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin-bottom: 28px;
+  min-width: 3ch;
+}
+
+#controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+/* Done screen */
+.done-icon { font-size: 4rem; margin-bottom: 16px; }
+#done-screen h2 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
+#done-screen p { color: var(--muted); margin-bottom: 40px; }
+
+/* Rest overlay tint */
+body.resting #animation-container { border: 2px solid var(--rest-color); }
+body.resting #timer-display { color: var(--rest-color); }
